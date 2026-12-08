@@ -10,7 +10,6 @@
 3. Дождитесь Gradle Sync. Если Studio спросит JDK — укажите **JDK 17**.
 4. Запустите на эмуляторе (Pixel, API 24+) или на телефоне по USB.
 
-Как залить проект на GitHub и открыть его в Android Studio вместе с Cursor: [docs/github-howto.md](docs/github-howto.md).
 
 ## Что умеет приложение
 
@@ -23,21 +22,7 @@
 - кнопка «Что приготовить?» — случайный рецепт;
 - около 40 рецептов при первом запуске.
 
-## Как устроен код (для защиты)
 
-Одно Activity, экраны — Composable-функции.
-
-```
-MainActivity          → запускает Compose
-RecipeBookApp         → нижнее меню + навигация
-ui/screens/           → экраны
-ui/components/        → карточка, поиск, чипы
-ui/RecipeViewModel    → запросы к базе, имя в профиле
-data/                 → Recipe, RecipeValidator, sortRecipes, Room, TimerNotifier, SeedData
-```
-
-Данные хранятся локально: **Room** (рецепты) и **SharedPreferences** (имя в профиле).  
-Интернет и сервер не нужны.
 
 ## Юнит-тесты
 
@@ -48,6 +33,3 @@ data/                 → Recipe, RecipeValidator, sortRecipes, Room, TimerNotif
 
 В Android Studio: правый клик по классу теста → **Run**. Или в терминале: `./gradlew test`.
 
-## Тема оформления
-
-Тёплая «бумажная» палитра: крем, терракота, шалфей. Заголовок — шрифт Playfair Display, текст — Nunito.
